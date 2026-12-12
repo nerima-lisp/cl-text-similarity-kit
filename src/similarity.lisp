@@ -2,7 +2,7 @@
 
 (defstruct unit group location text tokens)
 (defstruct pair first second score shared union)
-(defstruct shared-run first-location second-location tokens)
+(defstruct shared-run first-location second-location tokens first-start second-start)
 
 (defun feature-set (items)
   (remove-duplicates items :test #'equal))
@@ -124,5 +124,7 @@
                                            (when (>= n minimum)
                                              (push (make-shared-run :first-location (unit-location a)
                                                                     :second-location (unit-location b)
-                                                                    :tokens (coerce (subseq x p (+ p n)) (quote list))) results)))))))))
+                                                                    :tokens (coerce (subseq x p (+ p n)) (quote list))
+                                                                    :first-start p
+                                                                    :second-start q) results)))))))))
     (nreverse results)))
