@@ -1,0 +1,4 @@
+site_name: cl-text-similarity-kit
+docs_dir: src
+nav:
+  - Home: index.md
