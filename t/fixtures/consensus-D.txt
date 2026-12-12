@@ -1,0 +1,72 @@
+0.74 | instructions "main" | skill "trust-boundaries"
+  A: check input once where it enters, but keep a fail-closed check at a trust boundary even behind an upstream gate, because later callers reach it directly.
+  B: keep a fail-closed check at each trust boundary even if an upstream gate validates it, because later callers can reach the inner boundary directly.
+0.67 | instructions "runtime-codex" | instructions "runtime-pi"
+  A: when a prompt names a claude-only mechanism, translate the intent to the codex tools available in the current session instead of treating the name as a literal requirement.
+  B: when a prompt names a claude-only mechanism, carry out its intent with the tools this session exposes instead of treating the name as a literal requirement.
+0.67 | command "qa" | skill "review"
+  A: merge findings sharing a root cause, listing the original ids.
+  B: merge findings with the same root cause and retain their original ids.
+0.60 | instructions "runtime-dsh" | instructions "runtime-pi"
+  A: apply the other sections here with dsh's tools.
+  B: apply the other sections in pi with pi's tools.
+0.56 | command "define" | command "define"
+  A: for an external library, service, or standard, follow the investigation skill's "checking external claims".
+  B: an external claim: the investigation skill's "checking external claims".
+0.53 | command "define" | command "execute"
+  A: when the work ships as pull requests, size each as the pull-request skill's "size" says, and settle any split with the user before finalizing the breakdown.
+  B: when the work will ship as a pull request, size the planned diff as the pull-request skill's "size" says, and wait for the user's decision on any split before implementing.
+0.51 | reference "review/ui" | skill "ui-design"
+  A: below the floor: horizontal overflow, clipped or overlapping content, text contrast below 4.5:1, or 3:1 for large text ([wcag 2.2 sc 1.4.3](https://jjj.j8.bet/tr/wcag22/#contrast-minimum)), control or focus-indicator contrast below 3:1 ([wcag 2.2 sc 1.4.11](https://jjj.j8.bet/tr/wcag22/#non-text-contrast)), growth after load, console errors, a state from the brief with no capture.
+  B: keep text at least 4.5:1, or 3:1 for large text, against its surface in each color scheme ([wcag 2.2 sc 1.4.3](https://jjj.j8.bet/tr/wcag22/#contrast-minimum)), and keep control boundaries and focus indicators at least 3:1 ([wcag 2.2 sc 1.4.11](https://jjj.j8.bet/tr/wcag22/#non-text-contrast)).
+0.50 | instructions "runtime-codex" | instructions "runtime-pi"
+  A: apply the other sections in codex with codex tool semantics.
+  B: apply the other sections in pi with pi's tools.
+0.50 | instructions "runtime-codex" | instructions "runtime-dsh"
+  A: apply the other sections in codex with codex tool semantics.
+  B: apply the other sections here with dsh's tools.
+0.45 | instructions "main" | skill "pull-request"
+  A: open each pull request there as a draft and leave `gh pr ready` to the user.
+  B: open it as draft; leave the ready-for-review decision to the user.
+0.45 | command "define" | instructions "main"
+  A: a hard-to-reverse design branch, an action visible outside this machine, or a fact only the user holds: ask, with the runtime's question tool when it has one and the recommended option first.
+  B: ask only about actions "hard_rules" gates, design branches that are hard to reverse, and facts only the user holds.
+0.44 | instructions "main" | skill "review"
+  A: comment only a license, a public api's contract, an external constraint, or an issue link; where a comment would explain a workaround in your own code, fix the code.
+  B: keep license notices, public api explanations, external constraints, and issue links.
+0.43 | instructions "runtime-all" | instructions "runtime-pi"
+  A: apply them with this agent's tools, as the next section maps them.
+  B: apply the other sections in pi with pi's tools.
+0.43 | instructions "runtime-all" | instructions "runtime-dsh"
+  A: apply them with this agent's tools, as the next section maps them.
+  B: apply the other sections here with dsh's tools.
+0.43 | command "execute" | instructions "main"
+  A: run the ai-slop-detector skill over everything you wrote, and the technical-writing skill's "cold read" when prose for other readers changed, then land the work.
+  B: when prose for other readers changed, run the technical-writing "cold read" once at completion; prompts, skills, and commit messages are exempt.
+0.43 | agent "review" | instructions "main"
+  A: use "output_contract" and return questions to the parent.
+  B: subagents return questions for the user to the parent.
+0.40 | instructions "main" | skill "ai-slop-detector"
+  A: keep existing rationale comments outside your diff.
+  B: review comments using the review skill, "comment review", and retain rationale outside the diff.
+0.40 | agent "review" | instructions "main"
+  A: write probes only in the scratch directory the brief names; when it names none, return each probe as a command instead of running it.
+  B: research and review agents write only probes in a scratch directory the brief names.
+0.39 | agent "explore" | instructions "main"
+  A: report status (success, warning with the named gap, or error), summary, evidence (file:line, each tagged verified, inferred, or assumed), the searches run with match counts, and gaps.
+  B: subagent reports and reports written to files carry status (success, warning with a named gap, or error), summary, evidence (file:line or command, tagged), verification (commands and exit statuses, or why none ran), and gaps (omit when empty).
+0.38 | instructions "runtime-all" | instructions "runtime-codex"
+  A: apply them with this agent's tools, as the next section maps them.
+  B: apply the other sections in codex with codex tool semantics.
+0.31 | instructions "main" | output-style "explanatory-strict"
+  A: reply in japanese unless the user asks otherwise, including questions, option labels, and the mark 「(推奨)」.
+  B: write every reply in japanese: prose, questions, option labels, and progress notes.
+0.29 | reference "common-lisp-ecosystem/sbcl-operations" | skill "performance-benchmarking"
+  A: use a parent-side timeout with a kill grace when a child must be bounded, and check that the timeout utility and its process-group semantics match the environment.
+  B: use a timeout with a kill grace for processes that can ignore termination.
+0.25 | agent "review" | skill "review"
+  A: use "output_contract" and return questions to the parent.
+  B: classify each unresolved item as fix, dismiss, or ask; a subagent returns the question to its parent.
+0.22 | instructions "main" | instructions "runtime-dsh"
+  A: when a hook blocks a command, stop and report it; do not retry with another spelling.
+  B: treat it as a boundary and do not retry with another spelling.

@@ -49,6 +49,11 @@
           lispSystem = "cl-weave";
         })
       ];
+      sourceInclude = [
+        ./t/fixtures/units.tsv
+        ./t/fixtures/consensus-D.txt
+        ./t/fixtures/qrels.tsv
+      ];
       docs.root = ./docs;
       treefmt.evalModule = treefmt-nix.lib.evalModule;
     };

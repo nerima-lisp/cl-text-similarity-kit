@@ -11,7 +11,7 @@
   :depends-on ("cl-text-similarity-kit" "cl-weave")
   :pathname "t"
   :serial t
-  :components ((:file "tests") (:file "boundaries") (:file "regressions") (:file "reference-statistics"))
+  :components ((:file "tests") (:file "boundaries") (:file "regressions") (:file "reference-statistics") (:file "fixture-tests"))
   :perform (asdf:test-op (op system)
              (declare (ignore op system))
              (unless (funcall (find-symbol "RUN-TESTS" "CL-TEXT-SIMILARITY-KIT/TEST"))
