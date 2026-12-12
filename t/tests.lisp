@@ -41,9 +41,19 @@
   (it "orders candidates and applies scope and cap"
     (let* ((units (list (unit-for 1 "cat dog") (unit-for 2 "cat rat") (unit-for 1 "cat bird")))
            (pairs (search-pairs units :scope :across)))
-      (expect (mapcar #'pair-first pairs) :to-equal '(0 1))
-      (expect (mapcar #'pair-second pairs) :to-equal '(1 2))
-      (expect (multiple-value-list (search-pairs units :candidate-cap 1)) :to-equal '(nil 1))))
+      (expect (mapcar (function pair-first) pairs) :to-equal (quote (0 1)))
+      (expect (mapcar (function pair-second) pairs) :to-equal (quote (1 2)))
+      (expect (multiple-value-list (search-pairs units :candidate-cap 1)) :to-equal (quote (nil 1))))
+    (loop for n from 2 to 5
+          for fixture = (loop for i below n collect (unit-for i (format nil "cat ~D" i) (quote ("cat" "dog"))))
+          for count = (/ (* n (1- n)) 2)
+          do (expect (multiple-value-list (search-pairs fixture :candidate-cap (1- count)))
+                     :to-equal (list nil (1- count)))
+             (multiple-value-bind (result cap) (search-pairs fixture :candidate-cap count)
+               (expect (length result) :to-equal count)
+               (expect cap :to-equal nil)))
+    (let ((units (loop for i below 5000 collect (unit-for i (write-to-string i) (quote ("cat"))))))
+      (expect (multiple-value-list (search-pairs units :candidate-cap 10)) :to-equal (quote (nil 10)))))
   (it "does not join runs across breaks"
     (let* ((a (unit-for 1 "a" '("red" :break "blue" "green")))
            (b (unit-for 2 "b" '("red" :break "blue" "green")))
