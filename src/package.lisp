@@ -1,6 +1,6 @@
 (defpackage #:cl-text-similarity-kit
   (:use #:cl)
-  (:export #:normalized #:sentences #:*abbreviations* #:word-char-p #:words
+  (:export #:normalized #:sentences #:*abbreviations* #:word-char-p #:words #:*stopwords*
            #:content-words #:unit #:make-unit #:unit-group #:unit-location #:unit-text #:unit-tokens
            #:pair #:pair-first #:pair-second #:pair-score #:pair-shared #:pair-union
            #:shared-run #:shared-run-first-location #:shared-run-second-location #:shared-run-tokens

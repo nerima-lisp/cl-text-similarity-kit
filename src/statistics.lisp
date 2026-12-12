@@ -11,7 +11,7 @@
              (center (/ (+ p (/ (* z z) (* 2 count))) d))
              (half (/ (* z (sqrt (+ (/ (* p (- 1 p)) count)
                                       (/ (* z z) (* 4 count count))))) d)))
-        (values (- center half) (+ center half)))))
+        (values (max 0d0 (- center half)) (min 1d0 (+ center half))))))
 
 (defun average-precision (labels total-d &optional (k (length labels)))
   (if (zerop total-d) 0
