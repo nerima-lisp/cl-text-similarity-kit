@@ -54,6 +54,13 @@
         ./t/fixtures/consensus-D.txt
         ./t/fixtures/qrels.tsv
       ];
+      overrideOutputs = ctx: {
+        checks.default = ctx.generated.checks.default.overrideAttrs (old: {
+          preBuild = (old.preBuild or "") + ''
+            export ASDF_OUTPUT_TRANSLATIONS="/:$NIX_BUILD_TOP/fasl/:"
+          '';
+        });
+      };
       docs.root = ./docs;
       treefmt.evalModule = treefmt-nix.lib.evalModule;
     };
