@@ -12,7 +12,20 @@
   (it "splits words and stems content words"
     (expect (content-words (words "The cats crossed running")) :to-equal '("cat" "cross" "runn")))
   (it "splits sentences with abbreviations"
-    (expect (sentences "Use e.g. this. Then stop!") :to-equal (list "then stop!" "use e.g. this."))))
+    (expect (sentences "Use e.g. this. Then stop!") :to-equal (list "then stop!" "use e.g. this.")))
+  (it "returns sentence starts for abbreviations"
+    (expect (sentences-with-positions "Use e.g. this. Then stop!")
+            :to-equal '(("then stop!" . 15) ("use e.g. this." . 0))))
+  (it "skips opening quotes and parentheses and ends after closing marks"
+    (expect (sentences-with-positions "(\"Hello.\") Next?")
+            :to-equal '(("next?" . 11) ("hello." . 2))))
+  (it "excludes segments containing only whitespace and opening marks"
+    (expect (sentences-with-positions "  \"\"  ") :to-equal nil))
+  (it "keeps the original sentence order and normalized text"
+    (let ((block "  *First one.* \"Second two!\""))
+      (expect (sentences-with-positions block)
+              :to-equal '(("second two!" . 16) ("first one." . 3)))
+      (expect (sentences block) :to-equal '("second two!" "first one.")))))
 
 (describe "similarity"
   (it "computes exact content Jaccard"
