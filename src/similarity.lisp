@@ -131,11 +131,9 @@
        (loop for ((i . p) . rest) on postings
              do (loop for (j . q) in rest
                       do (multiple-value-bind (i p j q)
-                             (if (or (< i j) (and (= i j) (< p q)))
-                                 (values i p j q) (values j q i p))
+                             (if (< i j) (values i p j q) (values j q i p))
                            (let ((x (aref tokens i)) (y (aref tokens j)))
-                             (when (and (/= i j)
-                                        (not (equal (unit-group (aref vector i))
+                             (when (and (not (equal (unit-group (aref vector i))
                                                     (unit-group (aref vector j))))
                                         (or (zerop p) (zerop q) (< (aref x (1- p)) 0)
                                             (/= (aref x (1- p)) (aref y (1- q)))))
