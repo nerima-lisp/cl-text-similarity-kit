@@ -1,0 +1,6 @@
+#+TITLE: cl-text-similarity-kit
+#+DESCRIPTION: Text similarity measures and evaluation statistics for Common Lisp.
+#+SITE_URL: https://nerima-lisp.github.io/cl-text-similarity-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-text-similarity-kit
+
+- [[file:src/index.org][Home]]

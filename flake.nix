@@ -3,9 +3,14 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.7.4";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.orgsite.follows = "orgsite";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.treefmt-nix.follows = "treefmt-nix";
+    };
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     cl-weave = {
       url = "github:nerima-lisp/cl-weave/v1.7.0";
@@ -21,6 +26,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-weave,
       treefmt-nix,
     }:
@@ -62,6 +68,7 @@
         });
       };
       docs.root = ./docs;
+      docs.orgsite = orgsite;
       treefmt.evalModule = treefmt-nix.lib.evalModule;
     };
 }
