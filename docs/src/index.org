@@ -9,13 +9,32 @@ Group keys are compared with =equal=; locations are returned unchanged.
 
 =search-pairs= accepts units and the keyword arguments =:measure=,
 =:scope=, =:threshold=, =:limit=, and =:candidate-cap=. Measures are
-=:content=, =:trigram=, =:char5=, and =:bm25=. Scopes are =:all=,
+=:content=, =:trigram=, =:char5=, =:bm25=, and =:bilingual=. Scopes are =:all=,
 =:within=, and =:across=. Results are =pair= structures ordered by
 descending score, then ascending unit indices. If the candidate cap is
 exceeded, the first value is =nil= and the second is the cap.
 
-=measure= returns score, shared count, and union count. For =:bm25=,
-provide the unit list as its fourth argument; the two counts are =nil=.
+=:bilingual= is an opt-in measure for English, Japanese and mixed-script
+units. It splits each supplied word token at Japanese-script boundaries,
+uses distinct Japanese characters and stemmed English content words as
+features, and does not join across tokens or =:break=. Japanese script
+includes hiragana, katakana and CJK unified ideographs in the
+[[https://www.unicode.org/Public/17.0.0/ucd/Blocks.txt][Unicode 17.0 blocks]]. For units with any Japanese feature, the score is
+twice the number of shared features divided by the total feature count. For other
+units it is the shared feature count divided by the union count. Empty
+features give score zero. The returned counts are the numerator and
+denominator of that ratio; for Japanese features they are twice the
+shared count and the sum of both feature counts.
+
+Threshold comparison is inclusive and uses the exact ratio. Pair search
+returns only pairs with at least one shared feature and excludes identical
+=unit-text= values. Callers, including prompt-generator, can pass
+=:bilingual= to =measure= or select it with =:measure= in =search-pairs=.
+Existing callers retain their current measures until they opt in;
+switching measures changes scores.
+
+=measure= returns a score and its numerator and denominator. For =:bm25=,
+provide the unit list as its fourth argument; both counts are =nil=.
 =shared-runs= accepts a unit list and minimum length, returning runs
 with both locations and their tokens. The cost of =shared-runs= is
 dominated by the number of runs it returns: a minimum of 1 on a few
