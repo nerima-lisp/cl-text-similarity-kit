@@ -88,6 +88,13 @@
         (expect (length (search-pairs (list a b) :measure :bilingual :threshold score)) :to-equal 1)
         (expect (search-pairs (list a b) :measure :bilingual :threshold (/ (+ score 1) 2))
                 :to-equal nil)))
+    (it "applies the supplied rational or floating-point threshold"
+      (let ((units (list (unit-for 0 "一二三" '("一二三"))
+                         (unit-for 1 "一二三四五六七" '("一二三四五六七")))))
+        (expect (measure (first units) (second units) :bilingual) :to-equal 3/5)
+        (expect (length (search-pairs units :measure :bilingual :threshold 3/5)) :to-equal 1)
+        (expect (length (search-pairs units :measure :bilingual :threshold 0.6f0)) :to-equal 0)
+        (expect (length (search-pairs units :measure :bilingual :threshold 0.6d0)) :to-equal 1)))
     (it "handles short Japanese and English stems across script boundaries"
       (let ((short (unit-for 0 "漢"))
             (mixed (unit-for 1 "server漢"))
@@ -108,6 +115,27 @@
                (a (unit-for 0 letter (list letter)))
                (b (unit-for 1 combined (list combined))))
           (expect (> (measure a b :bilingual) 0) :to-equal t))))
+    (it "recognizes every Japanese range boundary and its neighbors"
+      (dolist (range '((#x3040 #x30ff nil nil)
+                       (#x31f0 #x31ff nil nil)
+                       (#x3400 #x4dbf nil nil)
+                       (#x4e00 #x9fff nil nil)
+                       (#xff66 #xff9f nil nil)
+                       (#x1aff0 #x1afff nil t)
+                       (#x1b000 #x1b16f t nil)
+                       (#x20000 #x2a6df nil nil)
+                       (#x2a700 #x2ee5f nil nil)
+                       (#x30000 #x3347f nil nil)))
+        (destructuring-bind (low high before after) range
+          (dolist (case (list (list (1- low) before) (list low t)
+                              (list high t) (list (1+ high) after)))
+            (expect (cl-text-similarity-kit::japanese-character-p (code-char (first case)))
+                    :to-equal (second case))))))
+    (it "compares a Japanese character near the upper ideograph boundary"
+      (let ((a (unit-for 0 "龝" '("龝")))
+            (b (unit-for 1 "server龝" '("server龝"))))
+        (expect (multiple-value-list (measure a b :bilingual)) :to-equal '(2/3 2 3))
+        (expect (length (search-pairs (list a b) :measure :bilingual :threshold 0)) :to-equal 1)))
     (it "retains short Japanese segments in candidate feature widths"
       (expect (length (cl-text-similarity-kit::bilingual-features
                        (unit-for 0 "漢" '("漢")) 2))

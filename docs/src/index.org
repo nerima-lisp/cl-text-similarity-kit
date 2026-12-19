@@ -26,10 +26,12 @@ features give score zero. The returned counts are the numerator and
 denominator of that ratio; for Japanese features they are twice the
 shared count and the sum of both feature counts.
 
-Threshold comparison is inclusive and uses the exact ratio. Pair search
-returns only pairs with at least one shared feature and excludes identical
-=unit-text= values. Callers, including prompt-generator, can pass
-=:bilingual= to =measure= or select it with =:measure= in =search-pairs=.
+Threshold comparison is inclusive. Supply a rational threshold for exact
+comparison with rational scores; floating-point thresholds are subject
+to rounding. Pair search returns only pairs with at least one shared
+feature and excludes identical =unit-text= values. Callers, including
+prompt-generator, can pass =:bilingual= to =measure= or select it with
+=:measure= in =search-pairs=.
 Existing callers retain their current measures until they opt in;
 switching measures changes scores.
 
