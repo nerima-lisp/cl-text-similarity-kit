@@ -35,6 +35,18 @@ prompt-generator, can pass =:bilingual= to =measure= or select it with
 Existing callers retain their current measures until they opt in;
 switching measures changes scores.
 
+The =:bilingual= measure is experimental. On tuning2, an adjustment set
+close to real documents (MDN English and Japanese; pairs on which two label
+sets agreed), the shipped measure had recall 20/25 with 59 false positives
+among 123 negative English pairs, and recall 22/22 with 60 false positives
+among 83 negative pairs containing Japanese. False positives are frequent
+for Japanese-containing text. A search for candidates with false-positive
+rates at or below 10% found none with useful recall; the selected candidate
+reached recall 1/25 for English and 6/22 for Japanese-containing pairs.
+Sentences with the same structure but different identifiers or numbers are
+prone to being marked as duplicates. The independent evaluation gate has
+not passed; treat these results as reference only.
+
 =measure= returns a score and its numerator and denominator. For =:bm25=,
 provide the unit list as its fourth argument; both counts are =nil=.
 =shared-runs= accepts a unit list and minimum length, returning runs

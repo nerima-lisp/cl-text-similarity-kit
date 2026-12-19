@@ -8,6 +8,10 @@ create units; the library does not read files or parse Markdown. See
 [[file:docs/src/index.org][the API guide]] for the unit format and search
 options.
 
+The opt-in =:bilingual= measure is experimental and its independent
+evaluation gate has not passed. Its measured results and limitations are
+documented in the [[file:docs/src/index.org][API guide]].
+
 Run tests with =nix run path:.#test= and all checks with
 =nix flake check path:.=.
 
